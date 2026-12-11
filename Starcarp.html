@@ -5,179 +5,29 @@
 
 <meta charset="UTF-8">
 
-<meta
-name="viewport"
+<meta name="viewport"
 content="width=device-width, initial-scale=1.0">
 
 <title>⭐ Starcarp 3.0</title>
 
-<link
-rel="stylesheet"
-href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
-
-<script
-src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
-</script>
-
 <style>
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-}
-
 body{
-font-family:Arial,sans-serif;
-background:#0f172a;
-color:white;
-max-width:1400px;
-margin:auto;
-padding:20px;
-}
-
-h1{
-text-align:center;
-color:#fbbf24;
-margin-bottom:20px;
+    background:#0f172a;
+    color:white;
+    font-family:Arial,sans-serif;
+    padding:20px;
 }
 
 .card{
-background:#1e293b;
-padding:20px;
-border-radius:15px;
-margin-bottom:20px;
+    background:#1e293b;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:20px;
 }
 
-.stats{
-display:grid;
-grid-template-columns:
-repeat(auto-fit,minmax(180px,1fr));
-gap:15px;
-}
-
-.stat{
-background:#334155;
-padding:20px;
-border-radius:12px;
-text-align:center;
-}
-
-.stat h3{
-font-size:28px;
-color:#fbbf24;
-}
-
-input,
-textarea,
-button{
-width:100%;
-padding:12px;
-margin-top:8px;
-margin-bottom:12px;
-border:none;
-border-radius:10px;
-}
-
-button{
-cursor:pointer;
-font-weight:bold;
-}
-
-.btn-save{
-background:#fbbf24;
-}
-
-.btn-blue{
-background:#2563eb;
-color:white;
-}
-
-.btn-delete{
-background:#dc2626;
-color:white;
-}
-
-.catch{
-background:#334155;
-padding:15px;
-border-radius:10px;
-margin-top:10px;
-}
-
-.catch img{
-max-width:100%;
-border-radius:10px;
-margin-top:10px;
-}
-
-.gallery{
-
-display:grid;
-
-grid-template-columns:
-repeat(auto-fill,minmax(180px,1fr));
-
-gap:10px;
-
-}
-
-.gallery img{
-
-width:100%;
-height:180px;
-
-object-fit:cover;
-
-border-radius:10px;
-
-cursor:pointer;
-
-}
-
-#map{
-
-height:600px;
-border-radius:15px;
-
-}
-
-.small{
-
-font-size:14px;
-color:#cbd5e1;
-
-}
-
-.modal{
-
-display:none;
-
-position:fixed;
-
-left:0;
-top:0;
-
-width:100%;
-height:100%;
-
-background:
-rgba(0,0,0,0.9);
-
-justify-content:center;
-align-items:center;
-
-z-index:9999;
-
-}
-
-.modal img{
-
-max-width:90%;
-max-height:90%;
-
-border-radius:10px;
-
+h1{
+    color:#fbbf24;
 }
 
 </style>
@@ -189,346 +39,29 @@ border-radius:10px;
 <h1>⭐ Starcarp 3.0</h1>
 
 <div class="card">
-
 <h2>Dashboard</h2>
-
-<div class="stats">
-
-<div class="stat">
-
-<h3 id="totalFish">
-0
-</h3>
-
-<div>
-Vangsten
-</div>
-
-</div>
-
-<div class="stat">
-
-<h3 id="largestFish">
-0
-</h3>
-
-<div>
-Grootste Vis
-</div>
-
-</div>
-
-<div class="stat">
-
-<h3 id="averageWeight">
-0
-</h3>
-
-<div>
-Gemiddelde
-</div>
-
-</div>
-
-<div class="stat">
-
-<h3 id="waterCount">
-0
-</h3>
-
-<div>
-Wateren
-</div>
-
-</div>
-
-</div>
-
+<p>Test Dashboard</p>
 </div>
 
 <div class="card">
-
 <h2>Nieuwe Vangst</h2>
 
-<label>Gewicht</label>
-<input
-type="number"
-step="0.1"
-id="weight">
-
-<label>Water</label>
 <input
 type="text"
-id="water">
-
-<label>Stek</label>
-<input
-type="text"
-id="spot">
-
-<label>Aas</label>
-<input
-type="text"
-id="bait">
-
-<label>Opmerkingen</label>
-<textarea
-id="notes">
-</textarea>
-
-<label>Foto</label>
-
-<input
-type="file"
-id="photo"
-accept="image/*">
-
-<button
-class="btn-blue"
-onclick="getLocation()">
-
-📍 GPS ophalen
-
-</button>
-
-<div
-id="gps"
-class="small">
-</div>
-
-<button
-class="btn-save"
-onclick="saveCatch()">
-
-💾 Opslaan
-
-</button>
+placeholder="Water">
 
 </div>
 
 <div class="card">
-
-<h2>Zoeken</h2>
-
-<input
-
-id="search"
-
-placeholder=
-"Zoek op water, aas of stek"
-
-onkeyup=
-"loadCatches()">
-
+<h2>Kaart</h2>
+<p>Hier komt straks de kaart</p>
 </div>
 
 <div class="card">
-
-<h2>🗺️ Kaart</h2>
-
-<div id="map"></div>
-
+<h2>Galerij</h2>
+<p>Hier komen straks foto's</p>
 </div>
 
-<div class="card">
+</body>
 
-<h2>📸 Vangst Galerij</h2>
-
-<div
-id="gallery"
-class="gallery">
-</div>
-
-</div>
-
-<div class="card">
-
-<h2>🖼️ Losse Foto's</h2>
-
-<input
-type="file"
-id="loosePhoto"
-accept="image/*">
-
-<button
-class="btn-save"
-
-onclick="saveLoosePhoto()">
-
-Foto Opslaan
-
-</button>
-
-<div
-
-id="looseGallery"
-
-class="gallery">
-
-</div>
-
-</div>
-
-<div class="card">
-
-<h2>Mijn Vangsten</h2>
-
-<div id="catches"></div>
-
-</div>
-
-<div
-class="modal"
-id="modal">
-
-<img id="modalImg">
-
-</div>
-<script>
-
-let latitude = "";
-let longitude = "";
-
-let editIndex = -1;
-
-let map;
-let markerLayer;
-
-function getLocation(){
-
-navigator.geolocation.getCurrentPosition(
-
-function(position){
-
-latitude =
-position.coords.latitude.toFixed(5);
-
-longitude =
-position.coords.longitude.toFixed(5);
-
-document.getElementById("gps")
-.innerHTML =
-`📍 ${latitude}, ${longitude}`;
-
-},
-
-function(){
-
-alert(
-"GPS locatie niet beschikbaar"
-);
-
-}
-
-);
-
-}
-
-function saveCatch(){
-
-const file =
-document.getElementById("photo").files[0];
-
-if(file){
-
-const reader =
-new FileReader();
-
-reader.onload = function(e){
-
-storeCatch(
-e.target.result
-);
-
-};
-
-reader.readAsDataURL(file);
-
-}else{
-
-storeCatch("");
-
-}
-
-}
-
-function storeCatch(photo){
-
-const catches =
-JSON.parse(
-localStorage.getItem("starcarp")
-) || [];
-
-const record = {
-
-date:
-new Date().toLocaleString(),
-
-weight:
-document.getElementById("weight").value,
-
-water:
-document.getElementById("water").value,
-
-spot:
-document.getElementById("spot").value,
-
-bait:
-document.getElementById("bait").value,
-
-notes:
-document.getElementById("notes").value,
-
-latitude:
-latitude,
-
-longitude:
-longitude,
-
-photo:
-photo
-
-};
-
-if(editIndex >= 0){
-
-if(!photo){
-
-record.photo =
-catches[editIndex].photo;
-
-}
-
-catches[editIndex] =
-record;
-
-editIndex = -1;
-
-}else{
-
-catches.push(record);
-
-}
-
-localStorage.setItem(
-
-"starcarp",
-
-JSON.stringify(catches)
-
-);
-
-clearForm();
-
-loadStats();
-
-loadGallery();
-
-loadCatches();
-
-loadMap();
-
-}
-
-function clearForm()
-  
+</html>
