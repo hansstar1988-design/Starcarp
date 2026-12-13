@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Star Carp</title>
+<title>⭐ Star Carp</title>
 
 <style>
 
 body{
+    font-family:Arial,sans-serif;
     background:#101827;
     color:white;
-    font-family:Arial,sans-serif;
     max-width:1200px;
     margin:auto;
     padding:20px;
@@ -28,25 +28,37 @@ body{
     margin-top:20px;
 }
 
+h1,h2{
+    color:#fbbf24;
+}
+
 input,
 textarea,
 button{
     width:100%;
     padding:12px;
     margin-top:8px;
-    border-radius:10px;
+    margin-bottom:12px;
     border:none;
+    border-radius:10px;
 }
 
 button{
     background:#fbbf24;
     font-weight:bold;
+    cursor:pointer;
+}
+
+.catch{
+    background:#334155;
+    padding:15px;
+    border-radius:10px;
+    margin-top:10px;
 }
 
 </style>
 
 </head>
-
 <body>
 
 <div class="hero">
@@ -57,43 +69,171 @@ button{
 
 <div class="card">
 
-<h2>Nieuwe vangst</h2>
+<h2>Nieuwe Vangst</h2>
 
-<input type="number" placeholder="Gewicht (kg)">
+<label>Gewicht (kg)</label>
+<input type="number" id="weight">
 
-<input type="number" placeholder="Lengte (cm)">
+<label>Lengte (cm)</label>
+<input type="number" id="length">
 
-<input type="text" placeholder="Water">
+<label>Water</label>
+<input type="text" id="water">
 
-<input type="text" placeholder="Stek">
+<label>Stek</label>
+<input type="text" id="spot">
 
-<input type="text" placeholder="Aas">
+<label>Aas</label>
+<input type="text" id="bait">
 
-<input type="text" placeholder="Rig">
+<label>Rig</label>
+<input type="text" id="rig">
 
-<textarea placeholder="Opmerkingen"></textarea>
+<label>Opmerkingen</label>
+<textarea id="notes"></textarea>
 
-<input type="file">
-
-<button>Opslaan</button>
+<button onclick="saveCatch()">
+💾 Vangst Opslaan
+</button>
 
 </div>
 
 <div class="card">
 
-<h2>Kaart</h2>
+<h2>🐟 Mijn Vangsten</h2>
 
-<p>De kaartmodule wordt in deel 2 toegevoegd.</p>
+<div id="catches">
+
+Nog geen vangsten opgeslagen.
+
+</div>
 
 </div>
 
-<div class="card">
+<script>
 
-<h2>Galerij</h2>
+function loadCatches(){
 
-<p>De galerij wordt in deel 2 toegevoegd.</p>
+const catches =
+JSON.parse(
+localStorage.getItem("starcarp")
+) || [];
+
+let html = "";
+
+if(catches.length === 0){
+
+html =
+"Nog geen vangsten opgeslagen.";
+
+}
+
+catches.forEach((c,index)=>{
+
+html += `
+
+<div class="catch">
+
+<h3>${c.weight} kg</h3>
+
+📏 ${c.length} cm<br>
+
+🌊 ${c.water}<br>
+
+🎯 ${c.spot}<br>
+
+🪱 ${c.bait}<br>
+
+🎣 ${c.rig}<br><br>
+
+📝 ${c.notes}<br><br>
+
+<button onclick="deleteCatch(${index})">
+Verwijderen
+</button>
 
 </div>
+
+`;
+
+});
+
+document.getElementById(
+"catches"
+).innerHTML = html;
+
+}
+
+function saveCatch(){
+
+const catches =
+JSON.parse(
+localStorage.getItem("starcarp")
+) || [];
+
+catches.push({
+
+weight:
+document.getElementById("weight").value,
+
+length:
+document.getElementById("length").value,
+
+water:
+document.getElementById("water").value,
+
+spot:
+document.getElementById("spot").value,
+
+bait:
+document.getElementById("bait").value,
+
+rig:
+document.getElementById("rig").value,
+
+notes:
+document.getElementById("notes").value
+
+});
+
+localStorage.setItem(
+"starcarp",
+JSON.stringify(catches)
+);
+
+document.getElementById("weight").value="";
+document.getElementById("length").value="";
+document.getElementById("water").value="";
+document.getElementById("spot").value="";
+document.getElementById("bait").value="";
+document.getElementById("rig").value="";
+document.getElementById("notes").value="";
+
+loadCatches();
+
+}
+
+function deleteCatch(index){
+
+let catches =
+JSON.parse(
+localStorage.getItem("starcarp")
+) || [];
+
+catches.splice(index,1);
+
+localStorage.setItem(
+"starcarp",
+JSON.stringify(catches)
+);
+
+loadCatches();
+
+}
+
+loadCatches();
+
+</script>
 
 </body>
 </html>
