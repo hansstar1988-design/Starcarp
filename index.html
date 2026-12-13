@@ -6,7 +6,6 @@
 <title>⭐ Star Carp</title>
 
 <style>
-
 body{
     font-family:Arial,sans-serif;
     background:#101827;
@@ -56,9 +55,14 @@ button{
     margin-top:10px;
 }
 
+.catch img{
+    max-width:100%;
+    border-radius:10px;
+    margin-top:10px;
+}
 </style>
-
 </head>
+
 <body>
 
 <div class="hero">
@@ -66,6 +70,21 @@ button{
 </div>
 
 <h1>⭐ Star Carp</h1>
+
+<div class="card">
+
+<h2>Dashboard</h2>
+
+<p>🐟 Totaal vangsten:
+<span id="totalFish">0</span></p>
+
+<p>🏆 Grootste vis:
+<span id="biggestFish">0</span> kg</p>
+
+<p>⚖️ Gemiddeld gewicht:
+<span id="averageFish">0</span> kg</p>
+
+</div>
 
 <div class="card">
 
@@ -92,6 +111,9 @@ button{
 <label>Opmerkingen</label>
 <textarea id="notes"></textarea>
 
+<label>Foto</label>
+<input type="file" id="photo" accept="image/*">
+
 <button onclick="saveCatch()">
 💾 Vangst Opslaan
 </button>
@@ -103,82 +125,83 @@ button{
 <h2>🐟 Mijn Vangsten</h2>
 
 <div id="catches">
-
 Nog geen vangsten opgeslagen.
-
 </div>
 
 </div>
 
 <script>
 
-function loadCatches(){
+function loadStats(){
 
 const catches =
 JSON.parse(
 localStorage.getItem("starcarp")
 ) || [];
 
-let html = "";
+document.getElementById("totalFish").innerHTML =
+catches.length;
 
-if(catches.length === 0){
+if(catches.length===0){
 
-html =
-"Nog geen vangsten opgeslagen.";
+document.getElementById("biggestFish").innerHTML = 0;
+document.getElementById("averageFish").innerHTML = 0;
+
+return;
+}
+
+const weights =
+catches.map(
+c => Number(c.weight) || 0
+);
+
+const biggest =
+Math.max(...weights);
+
+const average =
+(
+weights.reduce((a,b)=>a+b,0)
+/
+weights.length
+).toFixed(1);
+
+document.getElementById("biggestFish").innerHTML =
+biggest;
+
+document.getElementById("averageFish").innerHTML =
+average;
 
 }
 
-catches.forEach((c,index)=>{
+function saveCatch(){
 
-html += `
+const file =
+document.getElementById("photo").files[0];
 
-<div class="catch">
+if(file){
 
-<h3>${c.weight} kg</h3>
+const reader =
+new FileReader();
 
-📏 ${c.length} cm<br>
+reader.onload =
+function(e){
 
-🌊 ${c.water}<br>
+storeCatch(
+e.target.result
+);
 
-🎯 ${c.spot}<br>
+};
 
-🪱 ${c.bait}<br>
+reader.readAsDataURL(file);
 
-🎣 ${c.rig}<br><br>
+}else{
 
-📝 ${c.notes}<br><br>
-
-${c.photo ?
-
-`<img
-src="${c.photo}"
-style="
-width:100%;
-max-width:400px;
-border-radius:10px;
-margin-top:10px;">`
-
-: ""
+storeCatch("");
 
 }
 
-<br><br>
-
-<button onclick="deleteCatch(${index})">
-Verwijderen
-</button>
-
-</div>
-
-`;
-
-});
-
-document.getElementById(
-"catches"
-).innerHTML = html;
-
 }
+
 function storeCatch(photo){
 
 const catches =
@@ -209,7 +232,8 @@ document.getElementById("rig").value,
 notes:
 document.getElementById("notes").value,
 
-photo:photo
+photo:
+photo
 
 });
 
@@ -228,136 +252,6 @@ document.getElementById("notes").value="";
 document.getElementById("photo").value="";
 
 loadStats();
-function loadStats(){
-
-const catches =
-JSON.parse(
-localStorage.getItem("starcarp")
-) || [];
-
-document.getElementById(
-"totalFish"
-).innerHTML =
-catches.length;
-
-if(catches.length===0){
-
-document.getElementById(
-"biggestFish"
-).innerHTML = 0;
-
-document.getElementById(
-"averageFish"
-).innerHTML = 0;
-
-return;
-
-}
-
-const weights =
-catches.map(
-c=>Number(c.weight)||0
-);
-
-const biggest =
-Math.max(...weights);
-
-const average =
-(
-weights.reduce(
-(a,b)=>a+b,0
-)
-/weights.length
-).toFixed(1);
-
-document.getElementById(
-"biggestFish"
-).innerHTML =
-biggest;
-
-document.getElementById(
-"averageFish"
-).innerHTML =
-average;
-
-}
-loadCatches();
-
-}
-function saveCatch(){
-
-const file =
-document.getElementById("photo")
-.files[0];
-
-if(file){
-
-const reader =
-new FileReader();
-
-reader.onload =
-function(e){
-
-storeCatch(
-e.target.result
-);
-
-};
-
-reader.readAsDataURL(file);
-
-}
-else{
-
-storeCatch("");
-
-}
-
-}
-
-const catches =
-JSON.parse(
-localStorage.getItem("starcarp")
-) || [];
-
-catches.push({
-
-weight:
-document.getElementById("weight").value,
-
-length:
-document.getElementById("length").value,
-
-water:
-document.getElementById("water").value,
-
-spot:
-document.getElementById("spot").value,
-
-bait:
-document.getElementById("bait").value,
-
-rig:
-document.getElementById("rig").value,
-
-notes:
-document.getElementById("notes").value
-
-});
-
-localStorage.setItem(
-"starcarp",
-JSON.stringify(catches)
-);
-
-document.getElementById("weight").value="";
-document.getElementById("length").value="";
-document.getElementById("water").value="";
-document.getElementById("spot").value="";
-document.getElementById("bait").value="";
-document.getElementById("rig").value="";
-document.getElementById("notes").value="";
-
 loadCatches();
 
 }
@@ -376,44 +270,74 @@ localStorage.setItem(
 JSON.stringify(catches)
 );
 
+loadStats();
 loadCatches();
 
 }
 
+function loadCatches(){
+
+const catches =
+JSON.parse(
+localStorage.getItem("starcarp")
+) || [];
+
+if(catches.length===0){
+
+document.getElementById(
+"catches"
+).innerHTML =
+"Nog geen vangsten opgeslagen.";
+
+return;
+
+}
+
+let html = "";
+
+catches.forEach((c,index)=>{
+
+html += `
+
+<div class="catch">
+
+<h3>${c.weight} kg</h3>
+
+📏 ${c.length} cm<br>
+🌊 ${c.water}<br>
+🎯 ${c.spot}<br>
+🪱 ${c.bait}<br>
+🎣 ${c.rig}<br><br>
+
+📝 ${c.notes}<br>
+
+${c.photo ?
+`<img src="${c.photo}">`
+: ""}
+
+<br><br>
+
+<button onclick="deleteCatch(${index})">
+🗑️ Verwijderen
+</button>
+
+</div>
+
+`;
+
+});
+
+document.getElementById(
+"catches"
+).innerHTML =
+html;
+
+}
+
+loadStats();
 loadCatches();
 
 </script>
 
 </body>
 </html>
-<h1>⭐ Star Carp</h1>
-<div class="card">
-
-<h2>Dashboard</h2>
-
-<p>
-🐟 Totaal vangsten:
-<span id="totalFish">0</span>
-</p>
-
-<p>
-🏆 Grootste vis:
-<span id="biggestFish">0</span> kg
-</p>
-
-<p>
-⚖️ Gemiddeld gewicht:
-<span id="averageFish">0</span> kg
-</p>
-
-</div>
-<label>Opmerkingen</label>
-<textarea id="notes"></textarea>
-<label>Foto</label>
-
-<input
-type="file"
-id="photo"
-accept="image/*">
-loadStats();
-loadCatches();
