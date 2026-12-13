@@ -148,6 +148,22 @@ html += `
 
 📝 ${c.notes}<br><br>
 
+${c.photo ?
+
+`<img
+src="${c.photo}"
+style="
+width:100%;
+max-width:400px;
+border-radius:10px;
+margin-top:10px;">`
+
+: ""
+
+}
+
+<br><br>
+
 <button onclick="deleteCatch(${index})">
 Verwijderen
 </button>
@@ -163,8 +179,141 @@ document.getElementById(
 ).innerHTML = html;
 
 }
+function storeCatch(photo){
 
+const catches =
+JSON.parse(
+localStorage.getItem("starcarp")
+) || [];
+
+catches.push({
+
+weight:
+document.getElementById("weight").value,
+
+length:
+document.getElementById("length").value,
+
+water:
+document.getElementById("water").value,
+
+spot:
+document.getElementById("spot").value,
+
+bait:
+document.getElementById("bait").value,
+
+rig:
+document.getElementById("rig").value,
+
+notes:
+document.getElementById("notes").value,
+
+photo:photo
+
+});
+
+localStorage.setItem(
+"starcarp",
+JSON.stringify(catches)
+);
+
+document.getElementById("weight").value="";
+document.getElementById("length").value="";
+document.getElementById("water").value="";
+document.getElementById("spot").value="";
+document.getElementById("bait").value="";
+document.getElementById("rig").value="";
+document.getElementById("notes").value="";
+document.getElementById("photo").value="";
+
+loadStats();
+function loadStats(){
+
+const catches =
+JSON.parse(
+localStorage.getItem("starcarp")
+) || [];
+
+document.getElementById(
+"totalFish"
+).innerHTML =
+catches.length;
+
+if(catches.length===0){
+
+document.getElementById(
+"biggestFish"
+).innerHTML = 0;
+
+document.getElementById(
+"averageFish"
+).innerHTML = 0;
+
+return;
+
+}
+
+const weights =
+catches.map(
+c=>Number(c.weight)||0
+);
+
+const biggest =
+Math.max(...weights);
+
+const average =
+(
+weights.reduce(
+(a,b)=>a+b,0
+)
+/weights.length
+).toFixed(1);
+
+document.getElementById(
+"biggestFish"
+).innerHTML =
+biggest;
+
+document.getElementById(
+"averageFish"
+).innerHTML =
+average;
+
+}
+loadCatches();
+
+}
 function saveCatch(){
+
+const file =
+document.getElementById("photo")
+.files[0];
+
+if(file){
+
+const reader =
+new FileReader();
+
+reader.onload =
+function(e){
+
+storeCatch(
+e.target.result
+);
+
+};
+
+reader.readAsDataURL(file);
+
+}
+else{
+
+storeCatch("");
+
+}
+
+}
 
 const catches =
 JSON.parse(
@@ -237,3 +386,34 @@ loadCatches();
 
 </body>
 </html>
+<h1>⭐ Star Carp</h1>
+<div class="card">
+
+<h2>Dashboard</h2>
+
+<p>
+🐟 Totaal vangsten:
+<span id="totalFish">0</span>
+</p>
+
+<p>
+🏆 Grootste vis:
+<span id="biggestFish">0</span> kg
+</p>
+
+<p>
+⚖️ Gemiddeld gewicht:
+<span id="averageFish">0</span> kg
+</p>
+
+</div>
+<label>Opmerkingen</label>
+<textarea id="notes"></textarea>
+<label>Foto</label>
+
+<input
+type="file"
+id="photo"
+accept="image/*">
+loadStats();
+loadCatches();
