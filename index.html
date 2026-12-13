@@ -94,6 +94,17 @@ button{
 <div class="card">
 
 <h2>Nieuwe Vangst</h2>
+<label>Datum</label>
+
+<input
+type="date"
+id="catchDate">
+
+<label>Tijd</label>
+
+<input
+type="time"
+id="catchTime">
 
 <label>Gewicht (kg)</label>
 <input type="number" id="weight">
@@ -265,7 +276,11 @@ localStorage.getItem("starcarp")
 ) || [];
 
 catches.push({
+date:
+document.getElementById("catchDate").value,
 
+time:
+document.getElementById("catchTime").value,
 weight:
 document.getElementById("weight").value,
 
@@ -429,6 +444,10 @@ html += `
 
 <h3>${c.weight} kg</h3>
 
+📅 ${c.date}<br>
+
+🕒 ${c.time}<br><br>
+
 📏 ${c.length} cm<br>
 🌊 ${c.water}<br>
 🎯 ${c.spot}<br>
@@ -459,7 +478,11 @@ document.getElementById(
 html;
 
 }
+document.getElementById("catchDate").value =
+new Date().toISOString().split("T")[0];
 
+document.getElementById("catchTime").value =
+new Date().toTimeString().slice(0,5);
 loadStats();
 loadCatches();
 
