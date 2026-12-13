@@ -55,6 +55,11 @@ button{
     margin-top:10px;
 }
 
+#map{
+    height:500px;
+    border-radius:10px;
+    margin-top:10px;
+}
 .catch img{
     max-width:100%;
     border-radius:10px;
@@ -113,13 +118,29 @@ button{
 
 <label>Foto</label>
 <input type="file" id="photo" accept="image/*">
+<button
+type="button"
+onclick="getLocation()">
 
+📍 GPS Locatie ophalen
+
+</button>
+
+<div id="gps">
+Geen locatie geselecteerd
+</div>
 <button onclick="saveCatch()">
 💾 Vangst Opslaan
 </button>
 
 </div>
+<div class="card">
 
+<h2>🗺️ Vangstkaart</h2>
+
+<div id="map"></div>
+
+</div>
 <div class="card">
 
 <h2>🐟 Mijn Vangsten</h2>
@@ -131,7 +152,41 @@ Nog geen vangsten opgeslagen.
 </div>
 
 <script>
+let latitude = "";
+let longitude = "";
 
+let map;
+let markersLayer;
+function getLocation(){
+
+navigator.geolocation.getCurrentPosition(
+
+function(position){
+
+latitude =
+position.coords.latitude.toFixed(5);
+
+longitude =
+position.coords.longitude.toFixed(5);
+
+document.getElementById("gps")
+.innerHTML =
+
+`📍 ${latitude}, ${longitude}`;
+
+},
+
+function(){
+
+alert(
+"Locatie ophalen mislukt"
+);
+
+}
+
+);
+
+}
 function loadStats(){
 
 const catches =
@@ -232,8 +287,11 @@ document.getElementById("rig").value,
 notes:
 document.getElementById("notes").value,
 
-photo:
-photo
+latitude:
+latitude,
+
+longitude:
+longitude,
 
 });
 
@@ -250,9 +308,76 @@ document.getElementById("bait").value="";
 document.getElementById("rig").value="";
 document.getElementById("notes").value="";
 document.getElementById("photo").value="";
+function loadMap(){
 
+const catches =
+JSON.parse(
+localStorage.getItem("starcarp")
+) || [];
+
+if(!map){
+
+map =
+L.map("map")
+.setView(
+[52.09,5.12],
+8
+);
+
+L.tileLayer(
+
+'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+
+{
+attribution:
+'© OpenStreetMap'
+}
+
+).addTo(map);
+
+markersLayer =
+L.layerGroup()
+.addTo(map);
+
+}
+
+markersLayer.clearLayers();
+
+catches.forEach(c=>{
+
+if(
+c.latitude &&
+c.longitude
+){
+
+L.marker([
+
+parseFloat(c.latitude),
+parseFloat(c.longitude)
+
+])
+
+.addTo(markersLayer)
+
+.bindPopup(
+
+`
+<b>${c.weight} kg</b><br>
+🌊 ${c.water}<br>
+🎯 ${c.spot}<br>
+🎣 ${c.rig}
+`
+
+);
+
+}
+
+});
+
+}
 loadStats();
 loadCatches();
+loadMap();
 
 }
 
@@ -272,6 +397,7 @@ JSON.stringify(catches)
 
 loadStats();
 loadCatches();
+loadMap();
 
 }
 
